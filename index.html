@@ -42,6 +42,7 @@
 <link rel="icon" href="/images/icons/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<meta name="site-version" content="20261204-231928">
 <meta name="theme-color" content="#FBFAF6">
 <!-- 홈 화면에 추가해도 옛 화면이 남지 않게 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -2416,6 +2417,55 @@ function toggleLang(){
   applyLang(saved === 'en' ? 'en' : 'ko');
 })();
 
+/* ── 새 판 자동 받기 ──
+   올린 판 번호(version.json)와 지금 열려 있는 화면의 판 번호(meta)를 견준다.
+   다르면 스스로 새로 받아 온다. 사람이 새로고침을 누르지 않아도 된다.
+
+   다만 보고 있는 중에 화면을 빼앗지 않는다 —
+   자가진단을 하는 중이거나 문의 양식을 쓰는 중이면 기다린다.
+   탭을 떠났다 돌아올 때, 그때 바꾼다. */
+const SITE_VERSION = (document.querySelector('meta[name="site-version"]')||{}).content || '';
+let pendingUpdate = false;
+
+function busy(){
+  const modal = document.getElementById('diagOverlay');
+  if(modal && modal.classList.contains('open')) return true;
+  const form = document.querySelector('.contact-form');
+  if(form && [...form.querySelectorAll('input,textarea')].some(el=>el.value.trim())) return true;
+  return false;
+}
+
+function applyUpdate(){
+  // 되풀이해서 다시 불러오는 일이 없도록 — 한 번 왔다 가면 1분은 쉰다
+  try{
+    const last = +(sessionStorage.getItem('kc911-reloaded')||0);
+    if(Date.now() - last < 60000) return;
+    sessionStorage.setItem('kc911-reloaded', String(Date.now()));
+  }catch(e){}
+  hardRefresh();
+}
+
+async function checkVersion(){
+  if(!SITE_VERSION) return;
+  try{
+    const res = await fetch('/version.json?t=' + Date.now(), {cache:'no-store'});
+    if(!res.ok) return;
+    const {v} = await res.json();
+    if(!v || v === SITE_VERSION) return;
+    if(busy()){ pendingUpdate = true; return; }
+    applyUpdate();
+  }catch(e){ /* 인터넷이 끊겨 있으면 그냥 넘어간다 */ }
+}
+
+document.addEventListener('visibilitychange', ()=>{
+  if(document.visibilityState !== 'visible') return;
+  if(pendingUpdate && !busy()){ applyUpdate(); return; }
+  checkVersion();
+});
+window.addEventListener('pageshow', e=>{ if(e.persisted) checkVersion(); });
+setInterval(checkVersion, 30*60*1000);
+setTimeout(checkVersion, 4000);
+
 /* ── 새로고침 ──
    홈 화면에 추가하면 주소창이 없어 다시 불러올 방법이 없다.
    캐시를 비우고, 주소에 시각을 붙여 반드시 새로 받아 오게 한다. */
@@ -2505,7 +2555,12 @@ const RX = {
 };
 let dIdx=0, dAns=[];
 function openDiag(){document.getElementById('diagOverlay').classList.add('open');document.body.style.overflow='hidden';showStep('diagIntro');}
-function closeDiag(){document.getElementById('diagOverlay').classList.remove('open');document.body.style.overflow='';}
+function closeDiag(){
+  document.getElementById('diagOverlay').classList.remove('open');
+  document.body.style.overflow='';
+  // 진단을 보는 동안 미뤄 둔 새 판이 있으면 이제 받는다
+  if(typeof pendingUpdate!=='undefined' && pendingUpdate && !busy()) applyUpdate();
+}
 function showStep(id){['diagIntro','diagQuiz','diagResult'].forEach(s=>document.getElementById(s).style.display=(s===id?'block':'none'));}
 function startDiag(){dIdx=0;dAns=[];showStep('diagQuiz');renderQ();}
 function renderQ(){
