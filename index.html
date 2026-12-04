@@ -42,7 +42,7 @@
 <link rel="icon" href="/images/icons/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="site-version" content="20261204-231928">
+<meta name="site-version" content="20261204-233323">
 <meta name="theme-color" content="#FBFAF6">
 <!-- 홈 화면에 추가해도 옛 화면이 남지 않게 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -330,7 +330,7 @@ nav{
 @media(max-width:900px){
   .nav-refresh{
     display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);
-    width:100%;margin-top:var(--space-2);
+    width:100%;margin-bottom:var(--space-2);flex-shrink:0;
     background:var(--color-surface-alt);border:1px solid var(--color-border);
     color:var(--color-text-secondary);font-family:inherit;
     font-size:var(--fs-sm);font-weight:600;
@@ -1373,6 +1373,10 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
   </a>
   <div class="nav-links">
 
+    <button type="button" class="nav-refresh" onclick="hardRefresh()">
+      <svg class="ic" aria-hidden="true"><use href="#ic-cycle"/></svg><span data-en="Refresh — get the newest version">새로고침 — 최신판 받기</span>
+    </button>
+
     <div class="nav-group">
       <button type="button" class="nav-top" aria-expanded="false" data-en="Find">찾고</button>
       <div class="nav-menu">
@@ -1406,10 +1410,6 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
     </div>
 
     <a href="#contact" class="nav-plain" data-en="Contact">문의</a>
-
-    <button type="button" class="nav-refresh" onclick="hardRefresh()" data-en="Refresh page">
-      <svg class="ic" aria-hidden="true"><use href="#ic-cycle"/></svg><span>새로고침</span>
-    </button>
   </div>
   <button type="button" class="lang-btn" id="langBtn" onclick="toggleLang()"
           aria-label="한국어 · English 전환">
@@ -2498,6 +2498,11 @@ function toggleMenu(){
     links.style.boxShadow='var(--shadow-lg)';
     links.style.gap='20px';
     links.style.zIndex='99';
+    /* 목차가 화면보다 길면 아래가 잘려 손이 닿지 않았다 — 안에서 스크롤되게 한다 */
+    links.style.maxHeight='calc(100vh - 62px)';
+    links.style.overflowY='auto';
+    links.style.webkitOverflowScrolling='touch';
+    links.style.overscrollBehavior='contain';
     links.querySelectorAll('a').forEach(a=>{
       a.onclick=()=>{menuOpen=false;links.style.display=''};
     });
