@@ -42,7 +42,7 @@
 <link rel="icon" href="/images/icons/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="site-version" content="20261204-235455">
+<meta name="site-version" content="20261204-235622">
 <meta name="theme-color" content="#FBFAF6">
 <!-- 홈 화면에 추가해도 옛 화면이 남지 않게 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -1459,7 +1459,7 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
     </div>
   </div>
   <div class="hero-image">
-    <img src="images/hero-911.png" alt="K-Church 911 — 위기의 교회를 품는 긴급 사역">
+    <img src="images/hero-911.png" width="362" height="422" fetchpriority="high" decoding="async" alt="K-Church 911 — 위기의 교회를 품는 긴급 사역">
   </div>
   </div><!-- /hero-inner -->
   <div class="scroll-hint">↓ &nbsp; SCROLL</div>
@@ -1679,7 +1679,7 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
 
 <!-- PHOTO BREAK: 예배 현장 -->
 <div class="photo-break">
-  <img src="images/church-choir.jpg" alt="K-Church 911 — 하나님 나라를 향한 예배">
+  <img src="images/church-choir.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="K-Church 911 — 하나님 나라를 향한 예배">
   <div class="photo-break-overlay">
     <div class="photo-break-tag">For the Kingdom</div>
     <div class="photo-break-title" data-en="From the church's urgent need<br>to the calling of the Kingdom">교회의 긴급한 필요에서<br>하나님 나라의 부르심으로</div>
@@ -1742,7 +1742,7 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
 
     <!-- 코칭 현장 사진 -->
     <div class="sec-photo fade-up">
-      <img src="images/pastor.jpg" alt="목회자 코칭 현장">
+      <img src="images/pastor.jpg" width="1200" height="1800" loading="lazy" decoding="async" alt="목회자 코칭 현장">
       <div class="sec-photo-cap" data-en="Starting from the real need — Plant · Train · Grow · Multiply">진짜 필요에서 출발 — 개척 · 훈련 · 성장 · 확산</div>
     </div>
 
@@ -2034,7 +2034,7 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
       수익은 목적이 아니라 제단을 지키는 청지기의 몫입니다.
     </p>
     <div class="sec-photo fade-up" style="height:320px;margin-bottom:40px">
-      <img src="images/congregation.jpg" alt="예배하는 회중 — BAM으로 지속되는 사역">
+      <img src="images/congregation.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="예배하는 회중 — BAM으로 지속되는 사역">
       <div class="sec-photo-cap" data-en="A life that pitches the tent (business) and builds the altar (mission)">장막을 치고(Business), 제단을 쌓는(Mission) 삶</div>
     </div>
     <div class="bam-grid">
@@ -2123,7 +2123,7 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
       </span>
     </p>
     <div class="sec-photo fade-up" style="height:300px;margin-bottom:40px">
-      <img src="images/worship.jpg" alt="함께 기도하는 성도들">
+      <img src="images/worship.jpg" width="1400" height="934" loading="lazy" decoding="async" alt="함께 기도하는 성도들">
       <div class="sec-photo-cap" data-en="One church restored becomes a sending toward all nations">한 교회의 회복이 모든 민족을 향한 파송으로 이어집니다</div>
     </div>
     <div class="partner-grid">
@@ -2284,7 +2284,7 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
         <input type="text" placeholder="교회명 (Church)" data-en-ph="Church">
       </div>
       <input type="email" placeholder="이메일 (Email)" data-en-ph="Email" required>
-      <select>
+      <select aria-label="문의 유형" data-en-label="What is this about?">
         <option value="" data-en="What is this about?">문의 유형 선택</option>
         <option data-en="Church check &#183; coaching request">교회 자가진단 · 코칭 신청</option>
         <option data-en="Plant / Train / Grow / Multiply consulting">개척 / 훈련 / 성장 / 확산 컨설팅</option>
@@ -2428,6 +2428,10 @@ function applyLang(lang){
     el.innerHTML = (lang==='en') ? el.getAttribute('data-en') : el.getAttribute('data-ko');
   });
   /* 입력칸 안내 글자는 innerHTML 이 아니라 placeholder 다 */
+  document.querySelectorAll('[data-en-label]').forEach(el=>{
+    if(!el.hasAttribute('data-ko-label')) el.setAttribute('data-ko-label', el.getAttribute('aria-label')||'');
+    el.setAttribute('aria-label', (lang==='en') ? el.getAttribute('data-en-label') : el.getAttribute('data-ko-label'));
+  });
   document.querySelectorAll('[data-en-ph]').forEach(el=>{
     if(!el.hasAttribute('data-ko-ph')) el.setAttribute('data-ko-ph', el.placeholder);
     el.placeholder = (lang==='en') ? el.getAttribute('data-en-ph') : el.getAttribute('data-ko-ph');
