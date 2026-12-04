@@ -42,7 +42,7 @@
 <link rel="icon" href="/images/icons/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="site-version" content="20261204-235325">
+<meta name="site-version" content="20261204-235455">
 <meta name="theme-color" content="#FBFAF6">
 <!-- 홈 화면에 추가해도 옛 화면이 남지 않게 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -787,7 +787,7 @@ section{padding:var(--space-24) var(--space-6)}
 /* ═══ COACHING ═══ */
 .coaching-bg{border-top:1px solid var(--color-border)}
 .confess{
-  max-width:760px;margin:var(--space-10) 0 0;
+  max-width:760px;margin:var(--space-10) auto 0;
   padding:var(--space-10) var(--space-10);
   border-left:5px solid var(--color-accent);
   border-radius:0 var(--radius-xl) var(--radius-xl) 0;
@@ -812,7 +812,7 @@ section{padding:var(--space-24) var(--space-6)}
   color:var(--color-text-primary);letter-spacing:-0.025em;
 }
 .confess .turn strong{background:none;padding:0}
-.coach-cv{margin-top:var(--space-8);font-size:var(--fs-card);color:var(--color-text-muted)}
+.coach-cv{max-width:760px;margin:var(--space-8) auto 0;font-size:var(--fs-card);color:var(--color-text-muted)}
 .diag-card{
   margin-top:var(--space-12);display:flex;align-items:center;justify-content:space-between;
   gap:var(--space-5);flex-wrap:wrap;
@@ -1385,6 +1385,7 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
         <a href="#mission" data-en="Mission &amp; Vision">사명과 비전</a>
         <a href="#vision" data-en="Church check">교회 진단</a>
         <a href="#journey" data-en="One person's journey">한 사람의 여정</a>
+        <a href="#founder" data-en="The founder&#39;s story">대표 이야기</a>
       </div>
     </div>
 
@@ -1685,17 +1686,11 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
   </div>
 </div>
 
-<!-- COACHING (비영리 사역의 핵심) -->
-<section class="coaching-bg sec-light" id="coaching">
+<!-- 대표 이야기 — 왜 이 일을 하는가 -->
+<section id="founder">
   <div class="section-inner">
-    <p class="spine-tag fade-up" data-en="FORM">세우고</p>
-    <p class="sec-label" data-en="Why K-Church 911 is different">Kchurch911이 다른 이유</p>
-    <h2 class="sec-title fade-up" data-en="We begin with diagnosis,<br>not with a prescription">우리는 처방보다<br>진단부터 시작합니다</h2>
-    <p class="sec-desc fade-up" data-en="We don't reach for a solution first. We listen for where <strong>your church is stuck</strong>.">
-      솔루션을 먼저 꺼내지 않습니다. 목사님 교회의 <strong>막힌 지점</strong>을 먼저 듣습니다.
-    </p>
-
-    <!-- 고백 — 경력보다 먼저 온다 -->
+    <p class="sec-label" data-en="The founder&#39;s story">대표 이야기</p>
+    <h2 class="sec-title fade-up" data-en="Why I am doing this<br>I have been where you are">제가 이 일을 하는 이유는<br>그 자리에 서 봤기 때문입니다</h2>
     <div class="confess fade-up">
       <p class="lead" data-en="Let me tell you my own story first.">제 이야기를 먼저 드리겠습니다.</p>
       <p data-en="We had passed 85, with 100 in sight. Then it <strong>collapsed, all at once.</strong>">
@@ -1725,13 +1720,25 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
         그 다음은 그 뒤에 정해도 늦지 않습니다.
       </p>
     </div>
-
     <p class="sec-desc coach-cv fade-up" data-en="I began as an evangelist at twenty. Forty years have passed, twenty-five of them in Seattle, and I am still working out what a biblical church looks like. What those forty years left me is four forces — Plant, Train, Grow, Multiply. We walk that road together, from the first day to the sending.">
       스무 살에 전도사로 시작해 마흔 해가 지났습니다. 그 가운데 스물다섯 해를 시애틀에서 보냈고,
       지금도 성경적 교회가 무엇인지 실험하는 중입니다.
       그 사십 년이 남긴 것이 네 동력입니다 — 개척 · 훈련 · 성장 · 확산.
       그 길을 처음부터 보내는 자리까지 함께 걷습니다.
     </p>
+  </div>
+</section>
+
+<!-- COACHING (비영리 사역의 핵심) -->
+<section class="coaching-bg sec-light" id="coaching">
+  <div class="section-inner">
+    <p class="spine-tag fade-up" data-en="FORM">세우고</p>
+    <p class="sec-label" data-en="Why K-Church 911 is different">Kchurch911이 다른 이유</p>
+    <h2 class="sec-title fade-up" data-en="We begin with diagnosis,<br>not with a prescription">우리는 처방보다<br>진단부터 시작합니다</h2>
+    <p class="sec-desc fade-up" data-en="We don't reach for a solution first. We listen for where <strong>your church is stuck</strong>.">
+      솔루션을 먼저 꺼내지 않습니다. 목사님 교회의 <strong>막힌 지점</strong>을 먼저 듣습니다.
+    </p>
+
 
     <!-- 코칭 현장 사진 -->
     <div class="sec-photo fade-up">
@@ -2333,6 +2340,7 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
       <div class="footer-col">
         <h4 data-en="Ministry">사역</h4>
         <a href="#mission" data-en="Mission &amp; Vision">사명 · 비전</a>
+        <a href="#founder" data-en="The founder&#39;s story">대표 이야기</a>
         <a href="#coaching" data-en="Pastoral coaching">목회 코칭</a>
         <a href="#partner" data-en="Serve together">함께 섬기기</a>
         <a href="#corps" data-en="Coaching partners">코칭 동역자</a>
