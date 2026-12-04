@@ -42,7 +42,7 @@
 <link rel="icon" href="/images/icons/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="site-version" content="20261204-235622">
+<meta name="site-version" content="20261204-235926">
 <meta name="theme-color" content="#FBFAF6">
 <!-- 홈 화면에 추가해도 옛 화면이 남지 않게 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -2634,10 +2634,35 @@ const RX = {
             week:"이번 주, <strong>교회 밖의 한 사람을 집 식탁에 초대하십시오.</strong> 전도하지 않으셔도 됩니다. 같이 밥만 드십시오."},
 };
 let dIdx=0, dAns=[];
-function openDiag(){document.getElementById('diagOverlay').classList.add('open');document.body.style.overflow='hidden';showStep('diagIntro');}
+/* 진단 창이 열리면 키보드 초점이 창 안에 머물러야 한다.
+   그러지 않으면 화면 낭독기와 키보드 사용자는 창 뒤의 쪽을 돌아다니게 된다. */
+let diagOpener=null;
+function diagFocusables(){
+  return [...document.getElementById('diagOverlay')
+    .querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')]
+    .filter(el=>el.offsetParent!==null);
+}
+function openDiag(){
+  diagOpener=document.activeElement;
+  document.getElementById('diagOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  showStep('diagIntro');
+  const f=diagFocusables(); if(f.length) f[f.length-1].focus();
+}
+document.addEventListener('keydown', e=>{
+  if(e.key!=='Tab') return;
+  const ov=document.getElementById('diagOverlay');
+  if(!ov || !ov.classList.contains('open')) return;
+  const f=diagFocusables(); if(!f.length) return;
+  const first=f[0], last=f[f.length-1];
+  if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+});
 function closeDiag(){
   document.getElementById('diagOverlay').classList.remove('open');
   document.body.style.overflow='';
+  if(diagOpener && diagOpener.focus) diagOpener.focus();
+  diagOpener=null;
   // 진단을 보는 동안 미뤄 둔 새 판이 있으면 이제 받는다
   if(typeof pendingUpdate!=='undefined' && pendingUpdate && !busy()) applyUpdate();
 }
