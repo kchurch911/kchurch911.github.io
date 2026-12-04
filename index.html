@@ -568,6 +568,13 @@ section{padding:var(--space-24) var(--space-6)}
 }
 /* 좁은 화면에서는 고정 줄바꿈을 풀고 자연스럽게 흐르게 둔다 */
 @media (max-width:620px){ .mv-card p br{display:none} }
+/* 비전 셋째 줄(나그네의 식탁)의 근거 성구 */
+.mv-verse{
+  max-width:720px;margin:0 auto var(--space-10);text-align:center;
+  font-size:var(--fs-card);line-height:1.85;
+  color:var(--color-text-inverse-soft);word-break:keep-all;
+}
+.mv-verse span{display:block;margin-top:var(--space-2);color:var(--color-accent-bright);font-weight:600}
 .mv-root{text-align:center;border-top:1px solid var(--color-border-inverse);padding-top:var(--space-10)}
 .mv-root strong{
   display:block;font-size:var(--fs-h3);
@@ -590,10 +597,17 @@ section{padding:var(--space-24) var(--space-6)}
   color:var(--color-accent-hover);font-weight:800;background:none;padding:0;
 }
 /* 라벨·키커까지 덮지 않도록 범위를 좁힌다 */
-.core-key p:not(.sec-label):not(.spine-tag){
+.core-key p:not(.sec-label):not(.spine-tag):not(.core-note){
   color:var(--color-text-secondary);font-size:var(--fs-lead);
   line-height:1.8;max-width:620px;margin:0 auto;font-weight:400;
 }
+/* 열쇠를 쥔 분은 하나님 — 오해를 막는 한 줄 */
+.core-note{
+  margin:var(--space-6) auto 0;max-width:600px;
+  font-size:var(--fs-card);line-height:1.75;color:var(--color-text-muted);
+}
+.core-note strong{color:var(--color-text-secondary);font-weight:700}
+.core-note em{font-style:normal;color:var(--color-accent-hover);font-weight:600}
 .three-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-6)}
 .pillar{
   background:var(--color-surface);
@@ -1475,6 +1489,12 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
       </div>
     </div>
 
+    <p class="mv-verse fade-up" data-en="&quot;Do not neglect to show hospitality to strangers, for thereby some have entertained angels unawares.&quot; — Hebrews 13:2 (ESV)">
+      "나그네를 대접하기를 소홀히 하지 마십시오.
+      어떤 이들은 나그네를 대접하다가, 자기들도 모르는 사이에 천사들을 대접하였습니다"
+      <span>— 히브리서 13:2 (새번역)</span>
+    </p>
+
     <div class="mv-root fade-up">
       <strong data-en="Rooted in the Word of God, built through the biblical church.">본질은 하나님 말씀, 방식은 성경적 교회.</strong>
       <span data-en="Where we send them may change. The root and the channel do not.">
@@ -1494,6 +1514,12 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
         하나님의 마음에 합한 사람을 찾고,<br>
         그 사람이 설 때까지 <strong>곁에 있는 것</strong>.<br>
         이것이 K-Church 911이 존재하는 이유입니다.
+      </p>
+      <p class="core-note" data-en="The keys belong to Christ (Matthew 16:19). But God has always worked through people — what was heard is entrusted to faithful people, who teach others again. <em>(2 Timothy 2:2)</em>">
+        <strong>열쇠를 쥐신 분은 그리스도이십니다</strong>(마 16:19).
+        다만 하나님은 늘 사람을 통해 일하셨습니다 —
+        들은 것을 믿음직한 사람에게 전수하고, 그가 또 다른 사람을 가르치는 방식으로.
+        <em>(딤후 2:2)</em>
       </p>
     </div>
     <div class="three-pillars fade-up">
@@ -1544,8 +1570,8 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
         바로, <strong>당신 가운데에</strong> 있습니다. <em>(눅 17:20~21)</em>
       </p>
       <p class="id911-sub">
-        사랑받는 자녀로 회복되고(<em>Sonship</em>),
-        그 자녀 됨으로 하나님 나라를 사는 것(<em>Kingship</em>) —
+        사랑받는 자녀로 회복되고(<em>Sonship</em> · 요 1:12),
+        그 자녀 됨으로 생명 안에서 왕 노릇 하는 것(<em>Kingship</em> · 롬 5:17) —
         이것이 우리가 <strong>부름받은 이유</strong>입니다.
       </p>
       <p class="id911-foot">
@@ -1822,8 +1848,8 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
         </div>
         <div class="prod-title">언어 훈련 플랫폼 (Echo)</div>
         <div class="prod-desc">
-          שְׁמַע — 먼저 들으라. 신명기 6장 성경적 경청 원리로
-          설계된 Echo. 60개 실전 레슨,
+          שְׁמַע — 먼저 들으라. 신명기 6장의 쉐마는 하나님을 향한 들음입니다.
+          그 들음의 자세를 언어 학습에 적용한 Echo. 60개 실전 레슨,
           5트랙(대화·어휘·미니스토리·POV·롤플레이), 선교사 언어 훈련.
         </div>
         <div class="prod-tags">
