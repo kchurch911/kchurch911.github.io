@@ -42,7 +42,7 @@
 <link rel="icon" href="/images/icons/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="site-version" content="20261205-090959">
+<meta name="site-version" content="20261205-091320">
 <meta name="theme-color" content="#FBFAF6">
 <!-- 홈 화면에 추가해도 옛 화면이 남지 않게 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -515,6 +515,8 @@ section{padding:var(--space-24) var(--space-6)}
   color:var(--color-text-secondary);font-size:var(--fs-lead);
   line-height:1.75;max-width:680px;font-weight:400;
 }
+/* 문제를 먼저 세우고 방법을 뒤에 둘 때 — 두 문단이 붙지 않게 */
+.sec-desc + .sec-desc{margin-top:var(--space-4)}
 
 /* 밝은 면 — 흰 바탕 */
 .sec-light{background:var(--color-surface)}
@@ -1737,8 +1739,12 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
     <p class="spine-tag fade-up" data-en="FORM">세우고</p>
     <p class="sec-label" data-en="Why K-Church 911 is different">Kchurch911이 다른 이유</p>
     <h2 class="sec-title fade-up" data-en="We begin with diagnosis,<br>not with a prescription">우리는 처방보다<br>진단부터 시작합니다</h2>
-    <p class="sec-desc fade-up" data-en="We don't reach for a solution first. We listen for where <strong>your church is stuck</strong>.">
-      솔루션을 먼저 꺼내지 않습니다. 목회자님 교회의 <strong>막힌 지점</strong>을 먼저 듣습니다.
+    <p class="sec-desc fade-up" data-en="There is no shortage of prescriptions. What is missing is a <strong>diagnosis</strong>. The answer you brought back from the seminar was the answer for that church — written without ever looking at yours.">
+      처방은 넘치는데 <strong>진단이 없습니다</strong>. 세미나에서 받아 온 답은 그 교회의 답이었습니다.
+      내 교회를 한 번도 들여다본 적 없는 처방입니다.
+    </p>
+    <p class="sec-desc fade-up" data-en="So we don't reach for a solution first. We listen for where <strong>your church is stuck</strong>.">
+      그래서 솔루션을 먼저 꺼내지 않습니다. 목회자님 교회의 <strong>막힌 지점</strong>을 먼저 듣습니다.
     </p>
 
 
