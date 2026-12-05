@@ -42,7 +42,7 @@
 <link rel="icon" href="/images/icons/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="site-version" content="20261205-234544">
+<meta name="site-version" content="20261205-235709">
 <meta name="theme-color" content="#FBFAF6">
 <!-- 홈 화면에 추가해도 옛 화면이 남지 않게 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -1016,6 +1016,11 @@ section{padding:var(--space-24) var(--space-6)}
 .gb-list li{font-size:var(--fs-card);color:var(--color-text-inverse-soft);line-height:1.75;padding-left:var(--space-6);position:relative}
 .gb-list li::before{content:'';position:absolute;left:0;top:.65em;width:8px;height:8px;border-radius:50%;background:var(--color-accent-bright)}
 .gb-list li strong{color:var(--color-text-inverse);font-weight:600}
+/* 받을 것을 세어 보이면 약관이 된다 — 거절은 목록에서 꺼내 맺는 말로 둔다 */
+.gb-close{
+  margin-top:var(--space-7);text-align:center;max-width:560px;margin-left:auto;margin-right:auto;
+  font-size:var(--fs-card);line-height:1.8;color:var(--color-text-inverse-soft);
+}
 .corps-note{
   margin:var(--space-12) auto 0;max-width:680px;text-align:center;
   border-top:1px solid var(--color-border);padding-top:var(--space-8);
@@ -2326,16 +2331,14 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
     </div>
 
     <div class="give-back fade-up">
-      <h3 data-en="Partners receive, too">동역자께서도 받으십니다</h3>
-      <p class="lead" data-en="Partnership in which one side only gives does not last. Serving first is the right order.">동역은 한쪽이 주기만 하면 오래가지 못합니다. 먼저 섬기는 것이 순서입니다.</p>
+      <h3 data-en="What we bring to you">저희가 먼저 드릴 것</h3>
+      <p class="lead" data-en="We will not make this a place where you only give. Three things we bring, and keep bringing.">주시기만 하는 자리로 만들지 않겠습니다. 저희가 먼저 드리고, 계속 드릴 것 세 가지를 적어 둡니다.</p>
       <ul class="gb-list">
-        <li data-en="<strong>Contact with the field</strong> — anonymised diagnostic data and real cases, material for research and writing."><strong>현장과의 접점</strong> — 익명화된 진단 데이터와 실제 사례. 연구와 저술의 재료가 됩니다.</li>
-        <li data-en="<strong>A channel for what you have built</strong> — decades of experience passed on instead of lost."><strong>쌓아온 것이 흘러갈 통로</strong> — 수십 년의 경험이 사라지지 않고 다음 사람에게 이어집니다.</li>
-        <li data-en="<strong>Fellow pastors</strong> — a safe place to say what you actually carry. You receive even as you give."><strong>목회자 동료</strong> — 현직에서 속을 털어놓을 안전한 자리. 주시면서 동시에 받으십니다.</li>
-        <li data-en="<strong>Mission and church connections</strong> — sabbatical placements, supporting churches, settling information, sending routes."><strong>선교 · 교회 연결</strong> — 안식년 사역 자리, 후원 교회 연결, 정착 정보와 파송 통로.</li>
-        <li data-en="<strong>We report back</strong> — you will always hear what became of that church after your thirty minutes."><strong>열매 회신</strong> — 그 30분 이후 그 교회가 어떻게 되었는지 반드시 알려 드립니다.</li>
-        <li data-en="<strong>Saying no costs nothing</strong> — every request is an invitation. Say no freely; nothing between us changes."><strong>부담 없는 거절</strong> — 모든 요청은 초대입니다. 어려우실 때 편히 말씀하셔도 관계는 그대로입니다.</li>
+        <li data-en="<strong>A channel for what you have built</strong> — decades of experience passed on to the next person instead of lost."><strong>쌓아온 것이 흘러갈 통로</strong> — 수십 년의 경험이 사라지지 않고 다음 사람에게 이어집니다.</li>
+        <li data-en="<strong>Fellow pastors</strong> — a safe place to say what you actually carry."><strong>목회자 동료</strong> — 현직에서 속을 털어놓을 안전한 자리.</li>
+        <li data-en="<strong>We report back</strong> — you will always hear what became of that church afterwards."><strong>열매 회신</strong> — 그 교회가 그 뒤에 어떻게 되었는지 반드시 알려 드립니다.</li>
       </ul>
+      <p class="gb-close" data-en="And every request is an invitation. Say no freely, whenever it does not fit &mdash; nothing between us changes.">그리고 모든 요청은 초대입니다. 어려우실 때 편히 말씀하셔도 좋습니다 &mdash; 관계는 그대로입니다.</p>
     </div>
 
     <p class="corps-note fade-up" data-en="This network is <strong>still making its first places</strong>.<br>Rather than an impressive list, we are looking first for <strong>one person</strong> who will really walk with us.<br>Write to us and we will confirm within 48 hours and work around your schedule.">
