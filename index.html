@@ -42,7 +42,7 @@
 <link rel="icon" href="/images/icons/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="site-version" content="20261205-233401">
+<meta name="site-version" content="20261205-234544">
 <meta name="theme-color" content="#FBFAF6">
 <!-- 홈 화면에 추가해도 옛 화면이 남지 않게 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -687,6 +687,29 @@ section{padding:var(--space-24) var(--space-6)}
 }
 .id911-foot strong{color:var(--color-text-inverse)}
 .id911-foot span{display:block;margin-top:var(--space-2);color:var(--color-accent-bright);font-weight:600}
+/* 현실 — 지어낸 숫자를 쓰지 않는다. 출처를 함께 적는다 */
+.rdata{margin-top:var(--space-12)}
+.rdata-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
+.rdata-card{
+  background:var(--color-background);border:1px solid var(--color-border);
+  border-top:4px solid var(--color-accent);border-radius:var(--radius-lg);
+  padding:var(--space-7) var(--space-6);
+}
+.rdata-n{
+  font-size:clamp(2.5rem,4.6vw,3.5rem);font-weight:800;line-height:1;
+  letter-spacing:-0.03em;color:var(--color-accent-hover);margin-bottom:var(--space-3);
+}
+.rdata-t{font-size:var(--fs-card);font-weight:700;color:var(--color-text-primary);line-height:1.5;margin-bottom:var(--space-2)}
+.rdata-d{font-size:var(--fs-sm);color:var(--color-text-secondary);line-height:1.65}
+.rdata-src{
+  margin-top:var(--space-5);font-size:var(--fs-sm);color:var(--color-text-muted);
+  line-height:1.7;border-left:3px solid var(--color-border);padding-left:var(--space-4);
+}
+.rdata-turn{
+  margin-top:var(--space-8);max-width:720px;
+  font-size:var(--fs-lead);line-height:1.75;color:var(--color-text-primary);
+}
+.rdata-turn strong{font-weight:700;color:var(--color-accent-hover)}
 .vision-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);margin-top:var(--space-16)}
 .vision-card{
   background:var(--color-background);
@@ -1295,6 +1318,7 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
   .hero-flow,.hero-btns,.hero-products{justify-content:center}
   .hero-image{width:100%;max-width:360px}
   .vision-grid{grid-template-columns:1fr}
+  .rdata-grid{grid-template-columns:1fr}
   .products-grid{grid-template-columns:1fr}
   .pricing-grid{grid-template-columns:1fr 1fr}
   .bam-grid{grid-template-columns:1fr}
@@ -1578,6 +1602,38 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
       많은 목회자들이 혼자 감당하고 있습니다.<br>
       Kchurch911은 그 현실을 외면하지 않습니다.
     </p>
+
+    <!-- 숫자는 전부 원자료 확인. 출처 없는 수치를 쓰지 않는다 -->
+    <div class="rdata fade-up">
+      <div class="rdata-grid">
+        <div class="rdata-card">
+          <div class="rdata-n">19<span style="font-size:0.5em">%</span></div>
+          <div class="rdata-t" data-en="Only 19% of the public trust the Korean church">국민 가운데 한국교회를 신뢰하는 비율</div>
+          <div class="rdata-d" data-en="75.4% say they do not. A gap of 56.4 points — the report calls it &ldquo;structural distrust&rdquo;. Among Christian respondents too, 33.3% do not trust pastors.">신뢰하지 않는다 75.4%. 격차 56.4%p — 보고서는 이를 &ldquo;구조적 불신 상태&rdquo;라 적었습니다. 기독교인 응답자 가운데서도 33.3%가 목회자를 신뢰하지 않습니다.</div>
+        </div>
+        <div class="rdata-card">
+          <div class="rdata-n">85<span style="font-size:0.5em">%</span></div>
+          <div class="rdata-t" data-en="Small churches shrinking or flat">교인이 줄거나 그대로인 소형교회</div>
+          <div class="rdata-d" data-en="Of churches under 50 in attendance: 42% shrinking, 43% unchanged. Only 15% are growing. And 58% of all churches in one major denomination are under 50 — small churches are not the margin. They are the majority.">출석 50명 미만 교회 — 감소 42% · 변화 없음 43%. 성장하는 교회는 15%입니다. 한 교단 교세로는 전체 교회의 58%가 출석 50명 이하 — 소형교회는 주변이 아니라 다수입니다.</div>
+        </div>
+        <div class="rdata-card">
+          <div class="rdata-n">65<span style="font-size:0.5em">%</span></div>
+          <div class="rdata-t" data-en="Where discipleship exists, satisfaction is 65%">제자훈련이 있는 교회의 성도 만족도</div>
+          <div class="rdata-d" data-en="Without it, 45%. Where small groups meet often, 70%; where they do not, 20%. The top reason people are satisfied is &ldquo;the church has a clear vision and direction&rdquo; (39%).">없는 교회는 45%. 소그룹에 자주 참여하면 70%, 참여하지 않으면 20%. 만족 이유 1위는 &ldquo;교회의 분명한 비전과 방향성&rdquo;(39%)입니다.</div>
+        </div>
+      </div>
+      <p class="rdata-src" data-en="Trust figures: Christian Ethics Movement of Korea, <em>2026 Survey on the Social Trust of the Korean Church</em> (published 27 Feb 2026; conducted by G&amp;Comm Research; 1,000 adults nationwide, online panel, 5&ndash;10 Jan 2026; &plusmn;3.1%p at 95%). Small-church figures: Ministry Data Institute, <em>Numbers</em> vol. 324 (24 Feb 2026); survey of 400 members of churches under 50 in attendance, 19 Sep &ndash; 13 Oct 2025.">
+        신뢰도 — 기독교윤리실천운동, 「2026 한국교회의 사회적 신뢰도 여론조사」(2026년 2월 27일 발행 · 수행 ㈜지앤컴리서치 · 전국 만 19세 이상 1,000명 · 온라인 패널 · 2026년 1월 5~10일 · 표본오차 95% 신뢰수준 &plusmn;3.1%p).
+        소형교회 — 목회데이터연구소, 「넘버즈」 324호(2026년 2월 24일) · 출석 50명 미만 교회 성도 400명 · 2025년 9월 19일~10월 13일.
+      </p>
+      <p class="rdata-turn" data-en="You cannot discuss the furniture while the house is burning. Trust does not come back through publicity, and people do not come back through events. <strong>Two things have to be rebuilt</strong> &mdash; what the church is, as Scripture says it, and the pastoral leadership that builds it. Starting with the church already in your hands, and the one thing you can begin today.">
+        집이 타고 있는데 가구 배치를 의논할 수는 없습니다.
+        신뢰는 홍보로 돌아오지 않고, 교인 수는 행사로 돌아오지 않습니다.
+        <strong>다시 세워야 할 것은 두 가지입니다</strong> &mdash;
+        성경이 말하는 교회가 무엇인지, 그리고 그 교회를 세우는 목회 리더십.
+        지금 손에 쥔 교회에서, 오늘 시작할 수 있는 한 가지부터.
+      </p>
+    </div>
     <div class="vision-grid">
       <div class="vision-card fade-up">
         <div class="vc-icon"><svg class="ic"><use href="#ic-church"/></svg></div>
