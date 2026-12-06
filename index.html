@@ -42,7 +42,7 @@
 <link rel="icon" href="/images/icons/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="site-version" content="20261206-012637">
+<meta name="site-version" content="20261206-063637">
 <meta name="theme-color" content="#FBFAF6">
 <!-- 홈 화면에 추가해도 옛 화면이 남지 않게 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -693,7 +693,7 @@ section{padding:var(--space-24) var(--space-6)}
 .rdata-card{
   background:var(--color-background);border:1px solid var(--color-border);
   border-top:4px solid var(--color-accent);border-radius:var(--radius-lg);
-  padding:var(--space-7) var(--space-6);
+  padding:var(--space-8) var(--space-6);
 }
 .rdata-n{
   font-size:clamp(2.5rem,4.6vw,3.5rem);font-weight:800;line-height:1;
@@ -710,6 +710,58 @@ section{padding:var(--space-24) var(--space-6)}
   font-size:var(--fs-lead);line-height:1.75;color:var(--color-text-primary);
 }
 .rdata-turn strong{font-weight:700;color:var(--color-accent-hover)}
+/* 하는 일 네 가지 · 넘지 않는 선 (기획서 1.3 · 1.4) */
+.do-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);margin-top:var(--space-12)}
+.do-card{
+  background:rgba(255,255,255,0.04);border:1px solid var(--color-border-inverse);
+  border-radius:var(--radius-lg);padding:var(--space-8) var(--space-6);
+}
+.do-icon{
+  width:44px;height:44px;border-radius:var(--radius-md);
+  background:rgba(232,182,62,0.14);border:1px solid rgba(232,182,62,0.4);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--color-accent-bright);margin-bottom:var(--space-5);
+}
+.do-icon .ic{width:22px;height:22px}
+.do-name{
+  font-size:var(--fs-h4);font-weight:700;letter-spacing:-0.02em;
+  color:var(--color-text-inverse);margin-bottom:var(--space-3);
+}
+.do-desc{font-size:var(--fs-sm);line-height:1.8;color:var(--color-text-inverse-soft)}
+.sub-h-inv{color:var(--color-text-inverse)}
+.notdo-list{
+  list-style:none;margin-top:var(--space-8);max-width:760px;
+  display:grid;gap:var(--space-3);
+}
+.notdo-list li{
+  position:relative;padding-left:var(--space-8);
+  font-size:var(--fs-body);line-height:1.8;color:var(--color-text-inverse-soft);
+}
+.notdo-list li::before{
+  content:'';position:absolute;left:0;top:0.75em;
+  width:14px;height:2px;background:var(--color-accent-bright);
+}
+.notdo-foot{
+  margin-top:var(--space-8);padding-top:var(--space-6);max-width:680px;
+  border-top:1px solid var(--color-border-inverse);
+  font-size:var(--fs-body);line-height:1.8;color:var(--color-text-inverse);
+}
+
+/* 약속은 눈에 보이게 — 시간을 빼앗지 않는다 */
+.promise{
+  margin-top:var(--space-6);max-width:680px;
+  border-left:3px solid var(--color-accent);padding-left:var(--space-5);
+  font-size:var(--fs-body);line-height:1.8;color:var(--color-text-secondary);
+}
+.promise strong{font-weight:700;color:var(--color-accent-hover)}
+
+/* 섹션 안의 작은 제목 — 한 섹션이 두 걸음을 걸을 때 */
+.sub-h{
+  margin-top:var(--space-16);font-size:var(--fs-h3);font-weight:700;
+  line-height:1.3;letter-spacing:-0.03em;color:var(--color-text-primary);
+  word-break:keep-all;
+}
+.sub-h + .vision-grid,.sub-h + .do-grid{margin-top:var(--space-8)}
 .vision-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);margin-top:var(--space-16)}
 .vision-card{
   background:var(--color-background);
@@ -1018,7 +1070,7 @@ section{padding:var(--space-24) var(--space-6)}
 .gb-list li strong{color:var(--color-text-inverse);font-weight:600}
 /* 받을 것을 세어 보이면 약관이 된다 — 거절은 목록에서 꺼내 맺는 말로 둔다 */
 .gb-close{
-  margin-top:var(--space-7);text-align:center;max-width:560px;margin-left:auto;margin-right:auto;
+  margin-top:var(--space-8);text-align:center;max-width:560px;margin-left:auto;margin-right:auto;
   font-size:var(--fs-card);line-height:1.8;color:var(--color-text-inverse-soft);
 }
 .corps-note{
@@ -1323,6 +1375,7 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
   .hero-flow,.hero-btns,.hero-products{justify-content:center}
   .hero-image{width:100%;max-width:360px}
   .vision-grid{grid-template-columns:1fr}
+  .do-grid{grid-template-columns:1fr}
   .rdata-grid{grid-template-columns:1fr}
   .products-grid{grid-template-columns:1fr}
   .pricing-grid{grid-template-columns:1fr 1fr}
@@ -1416,6 +1469,7 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
         <a href="#mission" data-en="Mission &amp; Vision">사명과 비전</a>
         <a href="#vision" data-en="Church check">교회 진단</a>
         <a href="#journey" data-en="One person's journey">한 사람의 여정</a>
+        <a href="#dowhat" data-en="What we do &middot; what we do not">하는 일 · 하지 않는 일</a>
       </div>
     </div>
 
@@ -1600,11 +1654,13 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
   <div class="section-inner">
     <p class="spine-tag fade-up" data-en="FIND">찾아서</p>
     <p class="sec-label" data-en="The reality churches face today">오늘 교회가 처한 현실</p>
-    <h2 class="sec-title fade-up" data-en="Are these the questions<br>you are carrying?">혹시 이런 고민을<br>하고 계신가요?</h2>
-    <p class="sec-desc fade-up" data-en="Too many pastors are carrying this alone.<br>K-Church 911 does not look away from that.">
-      많은 목회자들이 혼자 감당하고 있습니다.<br>
-      Kchurch911은 그 현실을 외면하지 않습니다.
+    <h2 class="sec-title fade-up" data-en="The church has lost<br>its power to correct itself">교회가 스스로 고치는<br>힘을 잃었습니다</h2>
+    <p class="sec-desc fade-up" data-en="Distrust is not the problem. Nor is the shrinking congregation. <strong>Both are results.</strong> The problem is that the church can no longer see itself, and so cannot mend itself.">
+      불신은 문제가 아닙니다. 교인이 줄어드는 것도 문제가 아닙니다.
+      <strong>둘 다 결과입니다.</strong>
+      문제는 교회가 자기를 볼 수 없게 되었고, 그래서 스스로 고치지 못한다는 것입니다.
     </p>
+    <p class="sec-desc fade-up" data-en="The numbers sound like this.">숫자는 이렇게 들립니다.</p>
 
     <!-- 숫자는 전부 원자료 확인. 출처 없는 수치를 쓰지 않는다 -->
     <div class="rdata fade-up">
@@ -1637,6 +1693,7 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
         지금 손에 쥔 교회에서, 오늘 시작할 수 있는 한 가지부터.
       </p>
     </div>
+    <h3 class="sub-h fade-up" data-en="Are these the questions you are carrying?">혹시 이런 고민을 하고 계신가요?</h3>
     <div class="vision-grid">
       <div class="vision-card fade-up">
         <div class="vc-icon"><svg class="ic"><use href="#ic-church"/></svg></div>
@@ -1751,6 +1808,68 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
   </div>
 </div>
 
+<!-- 우리가 하는 일 · 하지 않는 일 (기획서 1.3 네 기능 + 1.4 선) -->
+<section class="mission-bg" id="dowhat">
+  <div class="section-inner">
+    <p class="sec-label" data-en="What we do &middot; what we do not">우리가 하는 일 · 하지 않는 일</p>
+    <h2 class="sec-title fade-up" data-en="Outside the church,<br>and not accusing it">교회 밖에 있으면서<br>교회를 고소하지 않습니다</h2>
+    <p class="sec-desc fade-up" data-en="Right now almost every voice outside the church is a critic. We are not here to replace the church's power to correct itself, but to be the <strong>support that lets it work again</strong>. Four things, and no more than four.">
+      지금 교회 밖에 있는 목소리는 거의 전부 비판자입니다.
+      저희는 교회의 자정능력을 대신하려는 것이 아니라,
+      그것이 <strong>다시 작동하게 하는 받침</strong>이 되려 합니다.
+      하는 일은 네 가지입니다. 그 넷을 넘지 않습니다.
+    </p>
+
+    <div class="do-grid">
+      <div class="do-card fade-up">
+        <div class="do-icon"><svg class="ic"><use href="#ic-pulse"/></svg></div>
+        <div class="do-name" data-en="A mirror">거울</div>
+        <div class="do-desc" data-en="A church measures itself by two numbers &mdash; attendance and offerings. Neither tells it why. We help a church see its own condition.">
+          교회가 자기를 재는 숫자는 출석과 헌금 둘뿐입니다. 그 둘은 원인을 알려 주지 않습니다.
+          교회가 자기 상태를 볼 수 있게 합니다.
+        </div>
+      </div>
+      <div class="do-card fade-up">
+        <div class="do-icon"><svg class="ic"><use href="#ic-heart"/></svg></div>
+        <div class="do-name" data-en="A witness">증인</div>
+        <div class="do-desc" data-en="Naming a weakness costs something &mdash; a call, a reputation, a rumour. So it stays hidden, and what stays hidden is never mended. We stand beside you without judging.">
+          약점을 말하면 손해를 보는 구조입니다 &mdash; 청빙, 평판, 소문.
+          그래서 숨기고, 숨긴 것은 고쳐지지 않습니다. 판단하지 않고 곁에 섭니다.
+        </div>
+      </div>
+      <div class="do-card fade-up">
+        <div class="do-icon"><svg class="ic"><use href="#ic-cycle"/></svg></div>
+        <div class="do-name" data-en="A channel">통로</div>
+        <div class="do-desc" data-en="One pastor's forty years retire with that pastor. The same failure begins again from scratch in the next generation. We make a road for experience to flow down.">
+          한 사람의 사십 년이 그 사람과 함께 은퇴합니다.
+          같은 실패가 세대마다 처음처럼 반복됩니다. 경험이 다음 사람에게 흐르는 길을 만듭니다.
+        </div>
+      </div>
+      <div class="do-card fade-up">
+        <div class="do-icon"><svg class="ic"><use href="#ic-briefcase"/></svg></div>
+        <div class="do-name" data-en="A support">받침</div>
+        <div class="do-desc" data-en="A small church cannot afford the cost of an honest decision. It is not that money runs out &mdash; it is that money keeps the church from mending. Tools and a business structure hold the ministry up.">
+          작은 교회는 정직한 선택의 비용을 감당하지 못합니다.
+          돈이 없어서 멈추는 것이 아니라, 돈 때문에 고치지 못합니다. 도구와 수익 구조로 받칩니다.
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-h sub-h-inv fade-up" data-en="And the line we do not cross">그리고 넘지 않는 선</h3>
+    <ul class="notdo-list fade-up">
+      <li data-en="We do not discipline. We do not publish evaluations. We do not assign grades.">치리하지 않습니다. 평가해서 공개하지 않습니다. 등급을 매기지 않습니다.</li>
+      <li data-en="We do not stand in for a denomination, and we do not enter denominational politics.">교단을 대신하지 않습니다. 교단 정치에 들어가지 않습니다.</li>
+      <li data-en="We do not set ourselves against any other form of church. Every form has its own reasons and its own purpose.">다른 교회 형태와 대결하지 않습니다. 모든 교회 형태에는 저마다의 이유와 목적이 있습니다.</li>
+      <li data-en="We do not grant degrees, and we do not compete with seminaries.">신학 학위를 주지 않습니다. 신학교와 경쟁하지 않습니다.</li>
+      <li data-en="We do not promise quick results. An ecosystem is slow, and it is not ours to control (Mark 4:26-29).">빠른 결과를 약속하지 않습니다. 생태계는 느리고 통제되지 않습니다 (막 4:26~29).</li>
+      <li data-en="We do not replace the church. We are not a church.">교회를 대체하지 않습니다. 저희는 교회가 아닙니다.</li>
+    </ul>
+    <p class="notdo-foot fade-up" data-en="Cross any one of these and we are no longer a partner organisation. So we wrote them down, in public, where we can be held to them.">
+      이 가운데 하나라도 넘으면 협력기관이 아닙니다.
+      그래서 적어 둡니다 &mdash; 지킬 것을 물으실 수 있는 자리에.
+    </p>
+  </div>
+</section>
 
 <!-- COACHING (비영리 사역의 핵심) -->
 <section class="coaching-bg sec-light" id="coaching">
@@ -1766,6 +1885,17 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
       그래서 솔루션을 먼저 꺼내지 않습니다. 목회자님 교회의 <strong>막힌 지점</strong>을 먼저 듣습니다.
     </p>
 
+    <!-- 가르치지 않는다 · 시간을 빼앗지 않는다 (기획서 3.2의 2·3항) -->
+    <p class="sec-desc fade-up" data-en="<strong>This is not a place you come to learn.</strong> You have already studied theology &mdash; longer than we could teach it. What we open is not a textbook. It is your church.">
+      <strong>여기는 배우러 오는 곳이 아닙니다.</strong>
+      신학은 이미 배우셨습니다 &mdash; 저희가 가르칠 수 있는 것보다 오래.
+      펼치는 것은 교재가 아니라 목회자님의 교회입니다.
+    </p>
+    <p class="promise fade-up" data-en="And we will not take your time. <strong>Two minutes</strong> for the self-check, <strong>thirty minutes</strong> for the conversation. What comes after that, we decide then &mdash; together. We do not hand you an eight-week curriculum up front.">
+      그리고 시간을 빼앗지 않습니다.
+      자가진단 <strong>2분</strong>, 대화 <strong>30분</strong>.
+      그 뒤는 그때 함께 정합니다 &mdash; 8주 커리큘럼을 먼저 내밀지 않습니다.
+    </p>
 
     <!-- 코칭 현장 사진 -->
     <div class="sec-photo fade-up">
@@ -2380,6 +2510,7 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
       <div class="footer-col">
         <h4 data-en="Ministry">사역</h4>
         <a href="#mission" data-en="Mission &amp; Vision">사명 · 비전</a>
+        <a href="#dowhat" data-en="What we do &middot; what we do not">하는 일 · 하지 않는 일</a>
         <a href="#coaching" data-en="Pastoral coaching">목회 코칭</a>
         <a href="#partner" data-en="Serve together">함께 섬기기</a>
         <a href="#corps" data-en="Coaching partners">코칭 동역자</a>
