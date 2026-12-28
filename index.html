@@ -42,7 +42,7 @@
 <link rel="icon" href="/images/icons/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="site-version" content="20261228-110658">
+<meta name="site-version" content="20261228-111128">
 <meta name="theme-color" content="#FBFAF6">
 <!-- 홈 화면에 추가해도 옛 화면이 남지 않게 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -973,6 +973,40 @@ section{padding:var(--space-24) var(--space-6)}
   min-height:44px;transition:transform .15s,background .2s;
 }
 .diag-btn:hover{background:var(--color-primary-hover);transform:translateY(-2px)}
+/* ── 만든 것들 — 도구 쪽 결과물 (2026-12-28) ── */
+.works-bg{background:var(--color-surface-alt)}
+.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5);margin-top:var(--space-10)}
+.work-card{
+  background:var(--color-background);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-xl);
+  padding:var(--space-6);
+  display:flex;flex-direction:column;
+}
+.work-badge{
+  align-self:flex-start;
+  font-size:var(--fs-xs);font-weight:600;
+  background:var(--color-accent-soft);color:var(--color-text-secondary);
+  border-radius:var(--radius-pill);padding:4px var(--space-3);
+  margin-bottom:var(--space-4);
+}
+.work-name{font-size:var(--fs-card);font-weight:700;margin-bottom:var(--space-3);word-break:keep-all}
+.work-desc{
+  font-size:var(--fs-card);line-height:1.85;
+  color:var(--color-text-secondary);word-break:keep-all;flex:1
+}
+.work-link{
+  display:inline-block;margin-top:var(--space-5);
+  font-size:var(--fs-xs);font-weight:600;
+  color:var(--color-primary);text-decoration:none;
+  min-height:44px;line-height:44px;
+}
+.work-link:hover{text-decoration:underline}
+.works-foot{
+  margin-top:var(--space-10);
+  font-size:var(--fs-card);line-height:1.9;
+  color:var(--color-text-muted);word-break:keep-all;max-width:72ch
+}
 /* ── 손과 기계 — 아날로그와 AI를 함께 다룬다 (2026-12-28) ── */
 .hands-bg{background:var(--color-surface)}
 .hands-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);margin-top:var(--space-10)}
@@ -1453,6 +1487,7 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
   .nav-links{gap:var(--space-4)}
 }
 @media(max-width:980px){
+  .works-grid{grid-template-columns:1fr 1fr}
   .mv-grid{grid-template-columns:1fr}
   .corps-criteria{grid-template-columns:1fr}
   .coach-grid{grid-template-columns:1fr 1fr}
@@ -1493,6 +1528,7 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
   .three-pillars{grid-template-columns:1fr}
   .vals{grid-template-columns:1fr}
   .coach-grid{grid-template-columns:1fr}
+  .works-grid{grid-template-columns:1fr}
   .hands-grid{grid-template-columns:1fr}
   .hands-rules{grid-template-columns:1fr}
   .partner-grid{grid-template-columns:1fr}
@@ -1583,6 +1619,7 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
         <a href="#coaching" data-en="Pastoral coaching">목회 코칭 · 4동력</a>
         <a href="#hands" data-en="How we work">일하는 방식</a>
         <a href="#products" data-en="Hebron Platform">Hebron 플랫폼</a>
+        <a href="#works" data-en="What we have built">만든 것들</a>
         <a href="#pilot" data-en="Pilot churches">파일럿 교회</a>
       </div>
     </div>
@@ -2294,6 +2331,88 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
       </div>
 
     </div>
+  </div>
+</section>
+
+<!-- WORKS — 직접 만들어 돌아가고 있는 것들 -->
+<section class="works-bg" id="works">
+  <div class="section-inner">
+    <p class="sec-label" data-en="What we have built">만든 것들</p>
+    <h2 class="sec-title fade-up" data-en="Already made,<br>already running">이미 만들었고<br>지금 돌아갑니다</h2>
+    <p class="sec-desc fade-up" data-en="Not a promise &mdash; things you can open right now. Each one says plainly where it stands.">
+      약속이 아니라 지금 열어 보실 수 있는 것들입니다. 어디까지 와 있는지 그대로 적었습니다.
+    </p>
+
+    <div class="works-grid">
+
+      <div class="work-card fade-up">
+        <span class="work-badge" data-en="Live">운영 중</span>
+        <div class="work-name" data-en="123 Prayer &mdash; a prayer belt for ministers">123 Prayer &mdash; 사역자 기도 벨트</div>
+        <div class="work-desc" data-en="Send a prayer request and it is prayed over by name. Twice a week, three seconds or more. It runs inside this site.">
+          기도 제목을 보내 주시면 이름을 부르며 기도합니다.
+          일주일에 두 번, 삼 초 이상. 이 사이트 안에서 돌아갑니다.
+        </div>
+        <a class="work-link" href="123prayer/" data-en="Open &#8594;">열어 보기 →</a>
+      </div>
+
+      <div class="work-card fade-up">
+        <span class="work-badge" data-en="Live">운영 중</span>
+        <div class="work-name" data-en="Church self-check &mdash; 16 questions">교회 자가진단 16문항</div>
+        <div class="work-desc" data-en="Four questions for each of the four forces. Two minutes, and it gives back the most blocked point and one thing to try this week. The result carries straight into your enquiry.">
+          네 동력에 네 문항씩. 2분이면 끝나고,
+          가장 막힌 지점과 이번 한 주 할 일 하나를 돌려줍니다.
+          그 결과가 문의까지 그대로 따라갑니다.
+        </div>
+        <a class="work-link" href="#vision" data-en="Try it &#8594;">해 보기 →</a>
+      </div>
+
+      <div class="work-card fade-up">
+        <span class="work-badge" data-en="Live">운영 중</span>
+        <div class="work-name" data-en="Live sermon interpretation">설교 실시간 통역</div>
+        <div class="work-desc" data-en="The sermon carried into another language during the service. For immigrant and multilingual congregations. It sits inside HebronAltar.">
+          예배 중에 설교를 다른 언어로 옮깁니다.
+          이민 교회와 여러 언어가 섞인 교회의 자리입니다.
+          HebronAltar 안에 있습니다.
+        </div>
+        <a class="work-link" href="https://hebronaltar.com" target="_blank" rel="noopener" data-en="Open HebronAltar &#8594;">HebronAltar 열기 →</a>
+      </div>
+
+      <div class="work-card fade-up">
+        <span class="work-badge" data-en="First one made">첫 장을 만들었습니다</span>
+        <div class="work-name" data-en="&ldquo;The picture of the week&rdquo;">「한 주의 그림」</div>
+        <div class="work-desc" data-en="One week's word held in a single picture, carrying the six days from Monday to Saturday. One has been made so far &mdash; Acts 23:1&ndash;11. It is all right to miss a day.">
+          한 주의 말씀을 한 장에 담아 월요일부터 토요일까지 엿새를 받칩니다.
+          지금까지 한 장을 만들었습니다 &mdash; 사도행전 23:1-11.
+          하루쯤 놓쳐도 괜찮습니다.
+        </div>
+      </div>
+
+      <div class="work-card fade-up">
+        <span class="work-badge" data-en="Live">운영 중</span>
+        <div class="work-name" data-en="Seattle Global Mission Church website">시애틀지구촌교회 홈페이지</div>
+        <div class="work-desc" data-en="The pastoral columns are written by a person; putting them up runs by itself, every hour. Hands where hands are needed, a machine where a machine will do.">
+          목회칼럼은 사람이 씁니다. 올리는 일은 매시간 저절로 돕니다.
+          손이 필요한 자리에 손을, 기계로 되는 자리에 기계를.
+        </div>
+        <a class="work-link" href="https://www.ijiguchon.org" target="_blank" rel="noopener" data-en="Visit &#8594;">방문하기 →</a>
+      </div>
+
+      <div class="work-card fade-up">
+        <span class="work-badge" data-en="Live">운영 중</span>
+        <div class="work-name" data-en="NanuriWeb &mdash; websites for churches and businesses">나누리웹 — 교회 · 사업체 홈페이지</div>
+        <div class="work-desc" data-en="Church plants and Korean-run businesses, each given a site designed for that one place alone. Built by Hebron Platform, our partner in business as mission.">
+          개척교회와 한인 업소의 홈페이지를 한 곳만을 위해 맞춤으로 만듭니다.
+          연계 파트너 Hebron Platform(BAM)이 만듭니다.
+        </div>
+        <a class="work-link" href="https://www.nanuriweb.com" target="_blank" rel="noopener" data-en="Visit &#8594;">방문하기 →</a>
+      </div>
+
+    </div>
+
+    <p class="works-foot fade-up" data-en="We carry no testimonials. The names of the pastors and churches who use these go up only when they themselves ask for it &mdash; and until then, what we can show you is the work.">
+      후기는 싣지 않습니다. 쓰시는 목회자와 교회의 이름은 본인이 원하실 때에만 올립니다.
+      그때까지 저희가 보여 드릴 수 있는 것은 만든 것뿐입니다.
+    </p>
   </div>
 </section>
 
