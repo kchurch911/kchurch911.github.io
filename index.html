@@ -42,7 +42,7 @@
 <link rel="icon" href="/images/icons/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="site-version" content="20261206-183408">
+<meta name="site-version" content="20261228-104925">
 <meta name="theme-color" content="#FBFAF6">
 <!-- 홈 화면에 추가해도 옛 화면이 남지 않게 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -973,6 +973,41 @@ section{padding:var(--space-24) var(--space-6)}
   min-height:44px;transition:transform .15s,background .2s;
 }
 .diag-btn:hover{background:var(--color-primary-hover);transform:translateY(-2px)}
+/* ── 손과 기계 — 아날로그와 AI를 함께 다룬다 (2026-12-28) ── */
+.hands-bg{background:var(--color-surface)}
+.hands-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);margin-top:var(--space-10)}
+.hands-card{
+  background:var(--color-background);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-xl);
+  padding:var(--space-8) var(--space-6);
+}
+.hands-card.is-hand{border-top:4px solid var(--color-accent)}
+.hands-card.is-ai{border-top:4px solid var(--color-primary)}
+.hands-kicker{
+  display:block;font-size:var(--fs-xs);letter-spacing:.08em;
+  color:var(--color-text-muted);margin-bottom:var(--space-2)
+}
+.hands-title{font-size:var(--fs-h3);font-weight:700;margin-bottom:var(--space-4);word-break:keep-all}
+.hands-body{font-size:var(--fs-card);line-height:1.9;color:var(--color-text-secondary);word-break:keep-all}
+.hands-body strong{color:var(--color-text-primary)}
+.hands-rules{margin-top:var(--space-12);display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5)}
+.hands-rule{
+  display:flex;gap:var(--space-4);align-items:flex-start;
+  background:var(--color-accent-soft);
+  border-radius:var(--radius-lg);padding:var(--space-5) var(--space-6);
+}
+.hands-rule-n{
+  flex:none;font-size:var(--fs-xs);font-weight:700;
+  color:var(--color-text-muted);padding-top:2px
+}
+.hands-rule-t{font-size:var(--fs-card);line-height:1.8;color:var(--color-text-secondary);word-break:keep-all}
+.hands-rule-t strong{color:var(--color-text-primary)}
+.hands-foot{
+  margin-top:var(--space-12);text-align:center;
+  font-size:var(--fs-card);line-height:1.9;color:var(--color-text-muted)
+}
+.hands-foot strong{color:var(--color-text-primary)}
 .coach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-5);margin-top:var(--space-6)}
 .coach-card{
   background:var(--color-background);
@@ -1458,6 +1493,8 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
   .three-pillars{grid-template-columns:1fr}
   .vals{grid-template-columns:1fr}
   .coach-grid{grid-template-columns:1fr}
+  .hands-grid{grid-template-columns:1fr}
+  .hands-rules{grid-template-columns:1fr}
   .partner-grid{grid-template-columns:1fr}
   .corps-roles{grid-template-columns:1fr}
   .pricing-grid{grid-template-columns:1fr}
@@ -1544,6 +1581,7 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
       <div class="nav-menu">
         <span class="nav-menu-kicker" data-en="Form · how we build">세우고 — 세우는 자리</span>
         <a href="#coaching" data-en="Pastoral coaching">목회 코칭 · 4동력</a>
+        <a href="#hands" data-en="How we work">일하는 방식</a>
         <a href="#products" data-en="Hebron Platform">Hebron 플랫폼</a>
         <a href="#pilot" data-en="Pilot churches">파일럿 교회</a>
       </div>
@@ -2075,6 +2113,65 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
         그리고 1:1에서 하신 말씀은 그 자리로 따라가지 않습니다.
       </p>
     </div>
+  </div>
+</section>
+
+<!-- HANDS & AI — 아날로그와 AI를 모두 다룬다 -->
+<section class="hands-bg" id="hands">
+  <div class="section-inner">
+    <p class="sec-label" data-en="How we work">일하는 방식</p>
+    <h2 class="sec-title fade-up" data-en="What hands must do,<br>and what machines may do">손으로 할 일과<br>기계에 맡길 일</h2>
+    <p class="sec-desc fade-up" data-en="Places that handle AI have multiplied. Places that meet a person have not. Kchurch911 does <strong>both</strong> &mdash; what a person must do, a person does; what a machine can do, a machine is given. Not blurring that line is the one rule we keep.">
+      AI를 다루는 곳은 많아졌습니다. 사람을 만나는 곳은 늘지 않았습니다.
+      Kchurch911은 <strong>둘 다</strong> 합니다 &mdash; 사람이 해야 하는 일은 사람이 하고,
+      기계가 할 수 있는 일은 기계에 맡깁니다. 그 경계를 흐리지 않는 것이 우리가 지키는 선입니다.
+    </p>
+
+    <div class="hands-grid">
+      <div class="hands-card is-hand fade-up">
+        <span class="hands-kicker" data-en="ANALOGUE">아날로그</span>
+        <div class="hands-title" data-en="What a person must do">사람이 해야 하는 일</div>
+        <div class="hands-body" data-en="Thirty minutes of listening, face to face. A table. A house church. A hand laid on a shoulder in prayer. The seat where someone's weeping is received. <strong>We bring no tools in here.</strong> This work is slow, and slow is right.">
+          얼굴을 보고 듣는 30분. 식탁. 목장. 어깨에 손을 얹는 기도.
+          울음을 받아내는 자리.
+          <strong>여기에는 도구를 들이지 않습니다.</strong>
+          이 일은 느리고, 느린 것이 맞습니다.
+        </div>
+      </div>
+      <div class="hands-card is-ai fade-up">
+        <span class="hands-kicker" data-en="AI">인공지능</span>
+        <div class="hands-title" data-en="What a machine is given">기계에 맡기는 일</div>
+        <div class="hands-body" data-en="Records that repeat. Names that must be remembered. Translation. First drafts. Scattered material gathered into one place. <strong>Work that eats a pastor's hours and feeds no one's soul.</strong> This we hand over.">
+          반복되는 기록. 기억해야 하는 이름. 번역. 초안.
+          흩어진 자료를 한곳에 모으는 일.
+          <strong>목회자의 시간을 먹으면서 아무의 영혼도 먹이지 못하는 일.</strong>
+          이것은 넘깁니다.
+        </div>
+      </div>
+    </div>
+
+    <div class="hands-rules">
+      <div class="hands-rule fade-up">
+        <span class="hands-rule-n">01</span>
+        <span class="hands-rule-t" data-en="<strong>AI goes as far as the draft. The pastor decides.</strong> Theological judgement is never handed to a machine."><strong>AI는 초안까지, 결정은 목회자가.</strong> 신학적 판단을 기계에 맡기지 않습니다.</span>
+      </div>
+      <div class="hands-rule fade-up">
+        <span class="hands-rule-n">02</span>
+        <span class="hands-rule-t" data-en="<strong>What AI made, we say AI made.</strong> Pictures, translations, drafts &mdash; all of it."><strong>AI가 만든 것은 만들었다고 밝힙니다.</strong> 그림도, 번역도, 초안도.</span>
+      </div>
+      <div class="hands-rule fade-up">
+        <span class="hands-rule-n">03</span>
+        <span class="hands-rule-t" data-en="<strong>A machine never fills a person's seat.</strong> A visit does not become a notification; counsel does not become a chatbot."><strong>사람의 자리를 기계로 메우지 않습니다.</strong> 심방을 알림으로, 상담을 챗봇으로 바꾸지 않습니다.</span>
+      </div>
+      <div class="hands-rule fade-up">
+        <span class="hands-rule-n">04</span>
+        <span class="hands-rule-t" data-en="<strong>Names and prayer requests are never sold, and never used to train a model.</strong>"><strong>성도의 이름과 기도제목은 팔지도, 학습시키지도 않습니다.</strong></span>
+      </div>
+    </div>
+
+    <p class="hands-foot fade-up" data-en="Tools change. <strong>The table does not.</strong>">
+      도구는 바뀝니다. <strong>식탁은 바뀌지 않습니다.</strong>
+    </p>
   </div>
 </section>
 
@@ -2701,7 +2798,7 @@ footer{background:var(--color-ink-deep);color:var(--color-text-inverse);padding:
       <div class="diag-week" id="diagWeek"></div>
       <div class="diag-rx-tool" id="diagTool"></div>
       <div class="diag-result-btns">
-        <a href="#contact" class="diag-start" onclick="closeDiag()" data-en="Ask for coaching with this result &#8594;">이 진단으로 코칭 신청 →</a>
+        <a href="#contact" class="diag-start" onclick="applyDiagToForm()" data-en="Ask for coaching with this result &#8594;">이 진단으로 코칭 신청 →</a>
         <button class="diag-back" onclick="startDiag()" data-en="Start over">다시 진단</button>
       </div>
       <p class="diag-disclaimer" data-en="This check is a starting point. Try it for a week; when you want to go deeper, we design the next step together.">※ 자가진단은 출발점입니다. 한 주 해 보시고, 더 깊이 들어가고 싶을 때 함께 설계합니다.</p>
@@ -2981,6 +3078,16 @@ function renderQ(){
 }
 function answer(v){dAns[dIdx]=v;dIdx++;if(dIdx>=DIAG_Q.length){showResult();}else{renderQ();}}
 function prevQ(){if(dIdx>0){dIdx--;renderQ();}}
+let lastDiag=null;
+function applyDiagToForm(){
+  closeDiag();
+  const f=document.querySelector('.contact-form');
+  if(!f || !lastDiag) return;
+  const sel=f.querySelector('select');
+  if(sel && sel.options.length>1) sel.selectedIndex=1;   // 교회 자가진단 · 코칭 신청
+  const ta=f.querySelector('textarea');
+  if(ta && !ta.value.trim()) ta.value=lastDiag;
+}
 function showResult(){
   const max=DIAG_Q.length*2;              // 16문항 × 2점 = 32
   const total=dAns.reduce((a,b)=>a+b,0);
@@ -3002,7 +3109,23 @@ function showResult(){
     grade='<span class="dot">●</span>'+(en?'Time to ask for help':'도움이 필요할 때');gcls="g-red";
     gmsg=en?"Do not carry this alone. This is a season for someone to stand beside you.":"혼자 지지 마세요. 곁에 설 사람이 필요한 때입니다.";
   }
+  const gname = total>=max*0.75 ? (en?'Growing':'자라는 중')
+             : total>=max*0.42 ? (en?'Worth looking at':'살펴볼 때')
+             : (en?'Time to ask for help':'도움이 필요할 때');
   const r=RX[weakest], re=RX_EN[weakest];
+  // 진단 결과를 문의 폼으로 들고 간다 — 처방을 읽고 끝나지 않게
+  const plain = h => { const d=document.createElement('div'); d.innerHTML=String(h); return (d.textContent||'').replace(/\s+/g,' ').trim(); };
+  lastDiag = en
+    ? `[Self-check] ${gname} · Health score ${total}/${max}
+Most blocked point: ${re.name}
+This week, only this: ${plain(re.week)}
+
+`
+    : `[자가진단 결과] ${gname} · 건강 점수 ${total}/${max}
+가장 막힌 지점: ${r.name}
+이번 한 주, 이것 하나만: ${plain(r.week)}
+
+`;
   document.getElementById('diagGrade').className='diag-grade '+gcls;
   document.getElementById('diagGrade').innerHTML=grade;
   document.getElementById('diagScore').innerHTML = en
